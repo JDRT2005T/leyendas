@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#120f17">
+<title>Leyendas del Grupo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E⚔️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#120f17;--fondo2:#1a1522;--panel:#211b2b;--panel2:#2a2236;--borde:#3a3049;--texto:#f3ecdc;--suave:#a99fb8;
+  --oro:#f0b84c;--oro2:#ffd77a;--rojo:#e5534b;--verde:#5ccf74;--azul:#4fa8ee;--morado:#a46bf5;
+  --sombra:0 8px 24px #0009;--radio:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:Nunito,system-ui,sans-serif;font-size:15px}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#3a2550 0%,transparent 60%),var(--fondo);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:0 12px 92px}
+h1,h2,h3{font-family:Cinzel,serif;margin:0;letter-spacing:.5px}
+.oculto{display:none!important}
+.ico{width:100%;height:100%;display:block}
+.insignia{--c:#888;--t:48px;width:var(--t);height:var(--t);flex:none;border-radius:calc(var(--t)*.28);padding:calc(var(--t)*.14);color:#fff;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 55%,#000) 100%);
+  box-shadow:inset 0 -3px 0 #0005,inset 0 2px 0 #fff3,0 3px 10px #0007;position:relative}
+.insignia.redonda{border-radius:50%}
+.insignia.gris{filter:grayscale(1) brightness(.6)}
+.mini{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em}
+/* portada */
+.portada{text-align:center;padding:42px 6px 20px}
+.portada .escudo{margin:0 auto 18px;--t:96px}
+.portada h1{font-size:30px;font-weight:900;background:linear-gradient(#ffe7a8,#e0a23b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 0 #0000}
+.portada p{color:var(--suave);line-height:1.5;margin:10px auto 22px;max-width:380px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 12px;border-radius:12px;font-weight:900;font-size:16px;
+  background:var(--panel2);box-shadow:inset 0 -3px 0 #0005;transition:transform .08s,filter .15s;text-decoration:none;color:var(--texto)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #0005}
+.btn.oro{background:linear-gradient(#ffd27a,#e29a2c);color:#2a1700}
+.btn.rojo{background:linear-gradient(#f06a5f,#c23a32);color:#fff}
+.btn.verde{background:linear-gradient(#25d366,#139c48);color:#fff}
+.btn.azul{background:linear-gradient(#62b6f5,#2f7fcf);color:#fff}
+.btn[disabled],.ocupado .btn.accion{filter:grayscale(.8) brightness(.65);pointer-events:none}
+.btn .costo{font-size:12px;font-weight:800;background:#0003;padding:2px 7px;border-radius:20px}
+.btn .mini{width:20px;height:20px}
+.nota{color:var(--suave);font-size:13px;text-align:center;margin:10px 0;line-height:1.45}
+.tarjeta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);border-radius:var(--radio);padding:14px;margin:12px 0;box-shadow:var(--sombra)}
+.codigo{font:900 26px/1 monospace;letter-spacing:6px;background:#0005;border:1px dashed var(--oro);border-radius:10px;padding:12px;margin:12px 0;text-align:center;color:var(--oro2)}
+/* crear */
+.clases{display:grid;gap:10px;margin:14px 0}
+.clase{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel);border:2px solid var(--borde);border-radius:var(--radio);padding:12px;transition:border-color .2s,transform .2s}
+.clase.sel{border-color:var(--oro);transform:scale(1.02);background:linear-gradient(180deg,#3a2c1c,var(--panel))}
+.clase b{font-family:Cinzel,serif;font-size:18px}
+.clase small{display:block;color:var(--suave);margin:3px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11px;font-weight:800;background:#0004;border-radius:20px;padding:2px 8px;color:var(--suave)}
+input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--borde);background:#0005;color:var(--texto);font:800 16px Nunito,sans-serif;outline:none}
+input[type=text]:focus{border-color:var(--oro)}
+/* cabecera del héroe */
+.heroe{position:sticky;top:0;z-index:20;margin:0 -12px;padding:10px 12px 8px;background:linear-gradient(180deg,var(--fondo) 70%,transparent)}
+.heroe .fila{display:flex;gap:10px;align-items:center}
+.heroe .nombre{font-family:Cinzel,serif;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroe .sub{font-size:12px;color:var(--suave);font-weight:800}
+.heroe .oro{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:900;color:var(--oro2);background:#0005;border-radius:20px;padding:5px 10px 5px 6px;white-space:nowrap}
+.heroe .oro .mini{width:18px;height:18px;color:var(--oro)}
+.barras{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px}
+.barra{position:relative;height:18px;border-radius:9px;background:#0007;overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+.barra.larga{grid-column:1/-1;height:10px}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width .5s ease}
+.barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:900;text-shadow:0 1px 2px #000}
+.barra span .mini{width:13px;height:13px}
+.barra.vida i{background:linear-gradient(#ff7b70,#c9302a)}
+.barra.ag i{background:linear-gradient(#7cc4ff,#2f7fcf)}
+.barra.xp i{background:linear-gradient(#ffe08a,#d9922a)}
+.barra.en i{background:linear-gradient(#c79bff,#7b45d6)}
+/* pestañas */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:linear-gradient(0deg,#0d0a12 70%,#0d0a12cc);border-top:1px solid var(--borde);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:112px;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--suave);padding:4px 0;position:relative}
+nav button .mini{width:26px;height:26px}
+nav button.activa{color:var(--oro2)}
+nav button .punto{position:absolute;top:2px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 2px #0d0a12}
+/* zonas */
+.zonas{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;margin:0 -12px;scroll-snap-type:x mandatory;scroll-padding:0 12px;scrollbar-width:none}
+.zonas::-webkit-scrollbar{display:none}
+.zona{scroll-snap-align:start;flex:none;width:118px;background:var(--panel);border:2px solid var(--borde);border-radius:12px;padding:10px 8px;text-align:center;font-size:12px;font-weight:800}
+.zona .insignia{margin:0 auto 6px}
+.zona.sel{border-color:var(--oro);background:linear-gradient(180deg,#3a2c1c,var(--panel))}
+.zona.cerrada{opacity:.55}
+.zona small{display:block;color:var(--suave);font-weight:700}
+.titulo-zona{display:flex;gap:12px;align-items:center}
+.titulo-zona h2{font-size:18px}
+.titulo-zona p{margin:3px 0 0;color:var(--suave);font-size:13px}
+.botones{display:grid;gap:8px;margin-top:12px}
+.botones.dos{grid-template-columns:1fr 1fr}
+/* resultado */
+.resultado{display:flex;gap:12px;align-items:flex-start;animation:entra .35s ease}
+.resultado h3{font-size:16px;margin-bottom:4px}
+.resultado p{margin:0;color:var(--suave);line-height:1.45}
+@keyframes entra{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.registro{list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:1.4}
+.registro li{padding:5px 8px;border-radius:8px;margin:3px 0;background:#0003;animation:entra .3s ease both}
+.registro li.yo{border-left:3px solid var(--oro)}
+.registro li.el{border-left:3px solid var(--rojo)}
+.registro li.gana,.registro li.nivel{background:#3b2e10;color:var(--oro2);font-weight:800}
+.registro li.pierde{background:#3a1414;color:#ffb0aa;font-weight:800}
+.registro li.botin,.registro li.cura{border-left:3px solid var(--verde)}
+.registro li.aparece{border-left:3px solid var(--morado)}
+/* combate */
+#combate{position:fixed;inset:0;z-index:50;background:radial-gradient(90% 60% at 50% 20%,#4a1d2a,#120f17 70%);display:flex;flex-direction:column;overflow-y:auto}
+#combate .dentro{max-width:560px;width:100%;margin:0 auto;padding:14px 12px 24px;flex:1;display:flex;flex-direction:column}
+.enemigo{text-align:center;position:relative;padding:8px 0 4px}
+.enemigo .insignia{margin:0 auto 10px;--t:128px;animation:flota 2.6s ease-in-out infinite}
+.enemigo h2{font-size:20px}
+.enemigo .nv{color:var(--suave);font-weight:800;font-size:13px;margin:2px 0 8px}
+.enemigo .barra{height:16px;max-width:300px;margin:0 auto}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.golpeado{animation:sacude .35s ease!important}
+@keyframes sacude{20%{transform:translateX(-8px) rotate(-4deg)}40%{transform:translateX(7px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.numero{position:absolute;left:50%;top:40px;font:900 30px Nunito;color:#fff;text-shadow:0 2px 0 #000,0 0 12px #f33;pointer-events:none;animation:sube 1s ease forwards;z-index:5}
+.numero.critico{color:var(--oro2);font-size:38px;text-shadow:0 2px 0 #000,0 0 14px #fa0}
+.numero.esquiva{color:#bde3ff;font-size:22px;text-shadow:0 2px 0 #000}
+.numero.cura{color:#9dffb0;text-shadow:0 2px 0 #000,0 0 12px #2c6}
+@keyframes sube{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+.yoBatalla{position:relative;background:#0005;border-radius:12px;padding:10px;margin:12px 0 8px}
+.yoBatalla .fila{display:flex;gap:10px;align-items:center}
+.yoBatalla .barras{flex:1;margin:0}
+.yoBatalla.golpeado{animation:sacude .35s ease}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acciones .btn{padding:12px 8px;font-size:14px;flex-direction:column;gap:2px;line-height:1.1}
+.acciones .btn small{font-size:11px;font-weight:800;opacity:.85}
+.acciones .btn.ancho{grid-column:1/-1;flex-direction:row}
+.final{text-align:center;padding:18px;border-radius:14px;margin:10px 0;animation:entra .4s ease}
+.final h2{font-size:24px}
+.final.gana{background:linear-gradient(180deg,#5a4313,#2b210c);border:1px solid var(--oro)}
+.final.pierde{background:linear-gradient(180deg,#4a1616,#220a0a);border:1px solid var(--rojo)}
+/* jefe */
+.jefe{text-align:center}
+.jefe .insignia{margin:6px auto 12px;--t:140px;animation:flota 3s ease-in-out infinite}
+.jefe h2{font-size:22px}
+.jefe .frase{color:var(--suave);font-style:italic;margin:6px 0 12px}
+.jefe .barra{height:22px}
+.top{list-style:none;padding:0;margin:12px 0 0;text-align:left}
+.top li{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:#0003;margin:4px 0;font-weight:800}
+.top li span:last-child{color:var(--oro2)}
+.reloj{font:900 28px Nunito;color:var(--oro2);margin:8px 0}
+/* tienda y mochila */
+.filtros{display:flex;gap:6px;overflow-x:auto;margin:4px 0 6px;scrollbar-width:none}
+.filtros button{flex:none;background:var(--panel);border:1px solid var(--borde);border-radius:20px;padding:7px 13px;font-weight:800;font-size:13px;color:var(--suave)}
+.filtros button.sel{background:var(--oro);color:#2a1700;border-color:var(--oro)}
+.objeto{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--borde);margin:7px 0}
+.objeto .info{flex:1;min-width:0}
+.objeto b{display:block;font-size:14px}
+.objeto small{color:var(--suave);font-size:12px;display:block}
+.objeto .lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.objeto .precio{font-weight:900;color:var(--oro2);font-size:13px;white-space:nowrap}
+.objeto .btn{padding:8px 12px;font-size:13px;width:auto}
+.objeto.bloq{opacity:.5}
+.objeto.raro{border-color:#8a5cf0;background:linear-gradient(90deg,#2b1f45,var(--panel))}
+.cantidad{position:absolute;right:-4px;bottom:-4px;background:#000c;color:#fff;font-size:11px;font-weight:900;border-radius:10px;padding:1px 6px}
+.equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ranura{background:#0004;border:1px dashed var(--borde);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;font-weight:800;color:var(--suave);min-height:96px}
+.ranura .insignia{margin:0 auto 6px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;text-align:center}
+.stats div{background:#0004;border-radius:10px;padding:7px 2px;font-size:11px;color:var(--suave);font-weight:800}
+.stats b{display:block;color:var(--texto);font-size:16px}
+/* grupo */
+.persona{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--panel);margin:6px 0;border:1px solid var(--borde)}
+.persona .pos{width:24px;text-align:center;font-weight:900;color:var(--suave)}
+.persona .info{flex:1;min-width:0}
+.persona b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.persona small{color:var(--suave);font-size:12px}
+.persona.yo{border-color:var(--oro)}
+.muro{list-style:none;padding:0;margin:0}
+.muro li{padding:8px 10px;border-bottom:1px solid #ffffff10;font-size:13px;line-height:1.4}
+.muro li small{color:var(--suave);display:block;font-size:11px}
+.seccion{font-family:Cinzel,serif;font-size:15px;color:var(--oro2);margin:18px 2px 6px;display:flex;align-items:center;gap:6px}
+.seccion .mini{width:20px;height:20px}
+/* hoja de abajo y avisos */
+#velo{position:fixed;inset:0;background:#000a;z-index:60;animation:aparece .2s}
+@keyframes aparece{from{opacity:0}}
+#hoja{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;background:var(--fondo2);border-radius:20px 20px 0 0;border-top:1px solid var(--borde);padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:subeHoja .25s ease;max-height:85vh;overflow-y:auto}
+@keyframes subeHoja{from{transform:translateY(100%)}}
+#aviso{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:80;background:#2b2236;border:1px solid var(--borde);border-radius:12px;padding:11px 16px;font-weight:800;box-shadow:var(--sombra);max-width:90vw;text-align:center;animation:entra .25s}
+#aviso.malo{border-color:var(--rojo)}
+#estadoBot{position:fixed;top:8px;right:8px;z-index:90;font-size:11px;font-weight:800;background:#3a1414;color:#ffb0aa;border-radius:20px;padding:4px 10px}
+.creditos{font-size:11px;color:#6f6680;text-align:center;margin:26px 0 0}
+.creditos a{color:inherit}
+.vacio{text-align:center;color:var(--suave);padding:18px 8px}
+@media (min-width:600px){main{padding-bottom:100px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="portada"><p>Cargando…</p></div></main>
+<nav id="nav" class="oculto"></nav>
+<div id="combate" class="oculto"><div class="dentro" id="combateDentro"></div></div>
+<div id="estadoBot" class="oculto">El bot está apagado</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { ICONOS } from './iconos.js';
+import * as C from './contenido.js';
+
+const sb = createClient('https://kuyeziqwschacefbgjhs.supabase.co', 'sb_publishable_DAyCnLHJVHprc-QO7QOp4g_15UV8NEA');
+const G = new URLSearchParams(location.search).get('g') || '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const guardado = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} };
+const ico = n => `<svg viewBox="0 0 512 512" class="ico" aria-hidden="true">${ICONOS[n] || ''}</svg>`;
+const mini = n => `<span class="mini">${ico(n)}</span>`;
+const insignia = (n, color, t = 48, extra = '') => `<div class="insignia ${extra}" style="--c:${color};--t:${t}px">${ico(n)}</div>`;
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+let sesion = guardado('rol_sesion_' + G);
+if (!sesion) { sesion = crypto.randomUUID(); guardado('rol_sesion_' + G, sesion); }
+
+let grupo = null, yo = null, miK = null, desfase = 0, pestana = guardado('rol_pestana') || 'aventura';
+let zonaSel = guardado('rol_zona'), filtroTienda = 'todo', esperando = null, combateFinal = null, ultimoVisto = null;
+window.ROL = { get yo() { return yo; }, get grupo() { return grupo; }, enviar: (...a) => enviar(...a) };   // para las pruebas
+
+// ---------- avisos ----------
+let avisoT;
+function aviso(t, malo = false) {
+  $('aviso')?.remove(); clearTimeout(avisoT);
+  const d = document.createElement('div'); d.id = 'aviso'; d.className = malo ? 'malo' : ''; d.textContent = t; document.body.append(d);
+  avisoT = setTimeout(() => d.remove(), 2600);
+}
+function hoja(html) {
+  cerrarHoja();
+  const v = document.createElement('div'); v.id = 'velo'; v.onclick = cerrarHoja;
+  const h = document.createElement('div'); h.id = 'hoja'; h.innerHTML = html;
+  document.body.append(v, h);
+  return h;
+}
+function cerrarHoja() { $('velo')?.remove(); $('hoja')?.remove(); }
+
+// ---------- datos de Supabase ----------
+async function leerFila(id) {
+  const { data } = await sb.from('rol_publico').select('datos').eq('id', id).maybeSingle();
+  return data?.datos || null;
+}
+function recibirGrupo(d) { if (!d) return; grupo = d; desfase = (d.ahora || Date.now()) - Date.now(); if (yo?.clase && !esperando && !animando) pintar(); }
+function recibirYo(d) {
+  if (!d) return;
+  yo = d; desfase = (d.ahora || Date.now()) - Date.now();
+  if (esperando && d.ultimo && d.ultimo.n === esperando.n) { const e = esperando; esperando = null; document.body.classList.remove('ocupado'); e.listo(d.ultimo); }
+  if (!esperando && !animando) pintar();
+}
+const ahora = () => Date.now() + desfase;
+
+// Manda una acción al bot y espera la respuesta (llega por tiempo real o revisando)
+async function enviar(tipo, datos = {}) {
+  if (esperando) return null;
+  const n = Math.floor(Math.random() * 1e9);
+  document.body.classList.add('ocupado');
+  const p = new Promise(listo => { esperando = { n, tipo, listo }; });
+  const { data, error } = await sb.rpc('rol_accion', { s: sesion, t: tipo, d: { ...datos, n } });
+  if (error || data !== 'ok') {
+    esperando = null; document.body.classList.remove('ocupado');
+    aviso(data === 'espera' ? 'Calma, vas muy rápido 😅' : data === 'no_verificado' ? 'Tienes que entrar otra vez' : 'No se pudo enviar. Revisa tu internet.', true);
+    if (data === 'no_verificado') pantallaEntrar();
+    return null;
+  }
+  // por si el tiempo real falla, pregunto yo mismo
+  for (let i = 0; i < 20 && esperando?.n === n; i++) {
+    await dormir(i < 4 ? 700 : 1500);
+    if (esperando?.n !== n) break;
+    const d = await leerFila(`j:${G}:${miK}`);
+    if (d?.ultimo?.n === n) recibirYo(d);
+  }
+  if (esperando?.n === n) { esperando = null; document.body.classList.remove('ocupado'); aviso('El bot no responde. ¿Está prendido el computador?', true); revisarBot(); pintar(); return null; }
+  const r = await p;
+  if (animando) document.body.classList.add('ocupado');
+  if (r.error) aviso(r.error, true);
+  return r;
+}
+async function revisarBot() {
+  const { data } = await sb.rpc('rol_bot_vivo');
+  const vivo = data && Date.now() - Date.parse(data) < 60e3;
+  $('estadoBot').classList.toggle('oculto', !!vivo);
+}
+
+// ---------- entrada ----------
+async function inicio() {
+  if (!G) return pantallaError('Este link no está completo. Pide el link del juego en el grupo con *!rol*.');
+  grupo = await leerFila('g:' + G);
+  if (!grupo) return pantallaError('Este juego no existe o el link está mal. Escribe *!rol* en el grupo para que el bot te mande el link.');
+  const { data } = await sb.rpc('rol_yo', { s: sesion });
+  if (data?.grupo === G && data.jugador) return entrar(data.jugador);
+  pantallaEntrar();
+}
+function pantallaError(t) {
+  $('app').innerHTML = `<div class="portada">${insignia('skull-crack', '#7a2b2b', 96, 'escudo')}<h1>Uy...</h1><p>${esc(t).replace(/\*(.+?)\*/g, '<b>$1</b>')}</p></div>`;
+}
+function pantallaEntrar() {
+  $('nav').classList.add('oculto');
+  $('app').innerHTML = `<div class="portada">
+    ${insignia('crossed-swords', '#b8862f', 96, 'escudo')}
+    <h1>Leyendas del Grupo</h1>
+    <p>El juego de rol de nuestro grupo. Crea tu héroe, explora tierras raras, tumba monstruos de leyenda y reta a tus amigos.</p>
+    <div id="pasoEntrar"><button class="btn oro" id="btnEntrar">${mini('castle')} Entrar con WhatsApp</button>
+    <p class="nota">Te abre WhatsApp con un mensaje para el bot. Lo envías y listo: así sabemos que eres tú.</p></div>
+    <p class="creditos">${grupo.jugadores.length} héroes en el grupo</p></div>`;
+  $('btnEntrar').onclick = pedirCodigo;
+}
+async function pedirCodigo() {
+  $('btnEntrar').disabled = true;
+  const { data: cod, error } = await sb.rpc('rol_pedir', { g: G, s: sesion });
+  if (error || !cod) {
+    // esta sesión ya estaba usada: empiezo una nueva
+    sesion = crypto.randomUUID(); guardado('rol_sesion_' + G, sesion);
+    const r = await sb.rpc('rol_pedir', { g: G, s: sesion });
+    if (!r.data) { $('btnEntrar').disabled = false; return aviso('No se pudo. Intenta otra vez.', true); }
+    return mostrarCodigo(r.data);
+  }
+  mostrarCodigo(cod);
+}
+function mostrarCodigo(cod) {
+  const link = `https://wa.me/${grupo.bot_num}?text=${encodeURIComponent('!rol ' + cod)}`;
+  $('pasoEntrar').innerHTML = `<div class="tarjeta">
+    <p style="margin:0">1. Toca el botón verde. Se abre WhatsApp con este mensaje:</p>
+    <div class="codigo">!rol ${esc(cod)}</div>
+    <a class="btn verde" id="linkWa" href="${link}" target="_blank" rel="noopener">Abrir WhatsApp y enviar</a>
+    <p class="nota">2. Envía el mensaje y vuelve aquí. Entras solo ✨</p>
+    <p class="nota" id="esperaEntrar">${mini('hourglass')} Esperando tu mensaje…</p></div>`;
+  esperarVerificacion();
+}
+async function esperarVerificacion() {
+  for (let i = 0; i < 400; i++) {
+    await dormir(2000);
+    const { data } = await sb.rpc('rol_yo', { s: sesion });
+    if (data?.grupo === G && data.jugador) return entrar(data.jugador);
+    if (i === 30) revisarBot();
+  }
+}
+let canal = null;
+async function entrar(k) {
+  miK = k;
+  const [g, j] = await Promise.all([leerFila('g:' + G), leerFila(`j:${G}:${k}`)]);
+  if (g) grupo = g;
+  if (j) yo = j;
+  canal?.unsubscribe();
+  canal = sb.channel('rol-' + G + '-' + k)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'rol_publico', filter: `id=in.(g:${G},j:${G}:${k})` }, p => {
+      const fila = p.new; if (!fila?.id) return;
+      if (fila.id === 'g:' + G) recibirGrupo(fila.datos); else recibirYo(fila.datos);
+    }).subscribe();
+  // cada rato vuelvo a leer, por si el tiempo real se cae
+  setInterval(async () => { if (esperando) return; const [g2, j2] = await Promise.all([leerFila('g:' + G), leerFila(`j:${G}:${k}`)]); if (g2) recibirGrupo(g2); if (j2 && !esperando) recibirYo(j2); }, 15000);
+  setInterval(revisarBot, 30000); revisarBot();
+  if (!yo) { yo = { k, clase: null }; }
+  if (!yo.clase) return pantallaCrear();
+  pintar();
+  enviar('nada');
+}
+
+// ---------- crear héroe ----------
+let claseSel = 'guerrero';
+function pantallaCrear() {
+  $('nav').classList.add('oculto');
+  const tarjetas = Object.entries(C.CLASES).map(([id, c]) => {
+    const s = c.base;
+    return `<button class="clase ${id === claseSel ? 'sel' : ''}" data-clase="${id}">${insignia(c.icono, c.color, 62)}
+      <div><b>${c.nombre}</b><small>${esc(c.texto)}</small><div class="chips">
+      <span class="chip">❤️ ${s.vida}</span><span class="chip">⚔️ ${s.ataque}</span><span class="chip">🛡️ ${s.defensa}</span><span class="chip">✨ ${s.magia}</span><span class="chip">💨 ${s.agilidad}</span></div></div></button>`;
+  }).join('');
+  $('app').innerHTML = `<div class="portada" style="padding-bottom:6px">${insignia('scroll-unfurled', '#8a6a3a', 80, 'escudo')}<h1>Crea tu héroe</h1><p>Escoge bien: la clase no se puede cambiar después.</p></div>
+    <div class="clases">${tarjetas}</div>
+    <input type="text" id="nombre" maxlength="18" placeholder="Nombre de tu héroe" value="${esc(yo.nombre || '')}">
+    <div style="height:12px"></div><button class="btn oro accion" id="btnCrear">${mini('crossed-swords')} ¡Empezar la aventura!</button>`;
+  document.querySelectorAll('.clase').forEach(b => b.onclick = () => { claseSel = b.dataset.clase; document.querySelectorAll('.clase').forEach(x => x.classList.toggle('sel', x === b)); });
+  $('btnCrear').onclick = async () => {
+    const nombre = $('nombre').value.trim();
+    if (nombre.length < 2) return aviso('Ponle un nombre a tu héroe', true);
+    const r = await enviar('crear', { clase: claseSel, nombre });
+    if (r && !r.error) { aviso('¡Bienvenido, ' + nombre + '!'); pintar(); }
+  };
+}
+
+// ---------- cuentas en vivo (vida y aguante suben solos) ----------
+function proyectar() {
+  if (!yo?.clase) return {};
+  const t = ahora(), paso = C.AGUANTE_MIN * 60e3;
+  let ag = yo.aguante, falta = 0;
+  if (ag < C.AGUANTE_MAX) { const n = Math.floor((t - yo.aguanteDesde) / paso); ag = Math.min(C.AGUANTE_MAX, ag + n); falta = ag < C.AGUANTE_MAX ? paso - ((t - yo.aguanteDesde) % paso) : 0; }
+  let vida = yo.vida;
+  if (!yo.combate && vida < yo.vidaMax) vida = Math.min(yo.vidaMax, vida + Math.ceil(Math.floor((t - yo.vidaDesde) / 60e3) * C.VIDA_REGEN_MIN * yo.vidaMax));
+  return { ag, falta, vida };
+}
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const hhmm = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+
+// ---------- pintar ----------
+function cabecera() {
+  const c = C.CLASES[yo.clase], p = proyectar();
+  return `<div class="heroe"><div class="fila">${insignia(c.icono, c.color, 46)}
+    <div style="min-width:0"><div class="nombre">${esc(yo.nombre)}</div><div class="sub">${c.nombre} · Nivel ${yo.nivel}</div></div>
+    <div class="oro">${mini('two-coins')}<span id="oroNum">${yo.oro}</span></div></div>
+    <div class="barras">
+      <div class="barra vida"><i style="width:${p.vida / yo.vidaMax * 100}%"></i><span>${mini('hearts')} <b id="vidaNum">${p.vida}</b>/${yo.vidaMax}</span></div>
+      <div class="barra ag"><i style="width:${p.ag / C.AGUANTE_MAX * 100}%"></i><span>${mini('power-lightning')} <b id="agNum">${p.ag}</b>/${C.AGUANTE_MAX} <small id="agReloj">${p.falta ? '+1 en ' + mmss(p.falta) : ''}</small></span></div>
+      <div class="barra xp larga" title="Experiencia"><i style="width:${Math.min(100, yo.xp / yo.xpSig * 100)}%"></i></div>
+    </div></div>`;
+}
+const PESTANAS = [['aventura', 'treasure-map', 'Aventura'], ['jefe', 'dragon-head', 'Jefe'], ['tienda', 'shop', 'Tienda'], ['mochila', 'backpack', 'Mochila'], ['grupo', 'trophy', 'Grupo']];
+function pintarNav() {
+  const duelos = (grupo?.duelos || []).filter(d => d.a === miK).length;
+  $('nav').innerHTML = PESTANAS.map(([id, i, t]) => `<button data-p="${id}" class="${id === pestana ? 'activa' : ''}">${mini(i)}${t}${(id === 'grupo' && duelos) || (id === 'jefe' && grupo?.jefe && ahora() >= (yo.jefeListo || 0)) ? '<span class="punto"></span>' : ''}</button>`).join('');
+  $('nav').classList.remove('oculto');
+  $('nav').querySelectorAll('button').forEach(b => b.onclick = () => { pestana = b.dataset.p; guardado('rol_pestana', pestana); pintar(); scrollTo(0, 0); });
+}
+function pintar() {
+  if (!yo?.clase) return pantallaCrear();
+  pintarNav();
+  const vistas = { aventura: vistaAventura, jefe: vistaJefe, tienda: vistaTienda, mochila: vistaMochila, grupo: vistaGrupo };
+  $('app').innerHTML = cabecera() + vistas[pestana]() + `<p class="creditos">Dibujos: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0)</p>`;
+  conectarBotones();
+  pintarCombate();
+}
+
+// ----- aventura -----
+function vistaAventura() {
+  const zonas = C.ZONAS, abierta = z => yo.nivel >= z.nivel;
+  if (!zonaSel || !zonas.find(z => z.id === zonaSel && abierta(z))) zonaSel = [...zonas].reverse().find(abierta).id;
+  const z = zonas.find(x => x.id === zonaSel), jefe = C.MONSTRUOS[z.jefe];
+  const hoy = new Date(ahora() - 5 * 3600e3).toISOString().slice(0, 10);
+  const jefeHecho = yo.jefesZona?.[z.id] === hoy, jefeNivel = z.rango[1];
+  const p = proyectar(), posada = C.precioPosada(yo.nivel);
+  let res = '';
+  const u = yo.ultimo;
+  if (u && ['explorar', 'posada', 'usar'].includes(u.tipo) && !yo.combate && u.log?.length && u.n === ultimoVisto) {
+    const ev = u.log.find(l => l.q === 'evento');
+    const e = ev && C.EVENTOS.find(x => x.id === ev.ev);
+    res = `<div class="tarjeta">${e ? `<div class="resultado">${insignia(e.icono, '#8a6a3a', 56)}<div><h3>${esc(e.titulo)}</h3><p>${esc(ev.t.split(': ').slice(1).join(': '))}</p></div></div>` : ''}
+      <ul class="registro">${u.log.filter(l => l !== ev).map(l => `<li class="${l.q}">${esc(l.t)}</li>`).join('')}</ul></div>`;
+  }
+  return `<div class="zonas">${zonas.map(x => `<button class="zona ${x.id === zonaSel ? 'sel' : ''} ${abierta(x) ? '' : 'cerrada'}" data-zona="${x.id}">
+      ${insignia(abierta(x) ? x.icono : 'padlock', abierta(x) ? x.color : '#555', 44)}${esc(x.nombre)}<small>${abierta(x) ? `Nivel ${x.rango[0]}-${x.rango[1]}` : `Desde nivel ${x.nivel}`}</small></button>`).join('')}</div>
+    <div class="tarjeta"><div class="titulo-zona">${insignia(z.icono, z.color, 58)}<div><h2>${esc(z.nombre)}</h2><p>${esc(z.texto)}</p></div></div>
+      <div class="botones">
+        <button class="btn oro accion" data-accion="explorar" ${p.ag < 1 ? 'disabled' : ''}>${mini('compass')} Explorar <span class="costo">-1 ${mini('power-lightning')}</span></button>
+        ${p.ag < 1 ? `<p class="nota">Estás cansado. Vuelve 1 de aguante en ${mmss(p.falta)} o tómate un Tinto Cargado.</p>` : ''}
+        <div class="botones dos" style="margin:0">
+          <button class="btn rojo accion" data-accion="jefezona" ${yo.nivel < jefeNivel || jefeHecho || p.ag < 3 ? 'disabled' : ''}>${mini(jefe.icono)} Jefe <span class="costo">-3 ${mini('power-lightning')}</span></button>
+          <button class="btn accion" data-accion="posada" ${p.vida >= yo.vidaMax || yo.oro < posada ? 'disabled' : ''}>${mini('bed')} Posada <span class="costo">${posada} ${mini('two-coins')}</span></button>
+        </div>
+        <p class="nota">👑 ${esc(jefe.nombre)}: ${yo.nivel < jefeNivel ? `pide nivel ${jefeNivel}` : jefeHecho ? 'ya lo peleaste hoy, vuelve mañana' : 'una vez al día'}${yo.ganados?.[z.jefe] ? ` · lo has vencido ${yo.ganados[z.jefe]} ${yo.ganados[z.jefe] === 1 ? 'vez' : 'veces'}` : ''}</p>
+      </div></div>${res}`;
+}
+
+// ----- combate -----
+function pintarCombate() {
+  const cb = yo?.combate || combateFinal?.cb;
+  $('combate').classList.toggle('oculto', !cb);
+  if (!cb) return;
+  const m = cb.m, c = C.CLASES[yo.clase], u = combateFinal?.u || yo.ultimo;
+  const vida = combateFinal ? combateFinal.vida : yo.vida;
+  const consumibles = Object.entries(yo.inventario || {}).filter(([id]) => C.OBJETOS[id]?.tipo === 'consumible' && !C.OBJETOS[id].aguante);
+  let abajo;
+  if (combateFinal?.resultado) {
+    const gana = combateFinal.resultado === 'gana';
+    abajo = `<div class="final ${gana ? 'gana' : 'pierde'}"><h2>${gana ? '¡Victoria!' : 'Te noquearon'}</h2></div>
+      <button class="btn oro" id="btnSeguir">${gana ? 'Seguir explorando' : 'Volver'}</button>`;
+  } else {
+    abajo = `<div class="acciones">
+      <button class="btn oro accion" data-accion="atacar">${mini('sword-clash')} ${esc(c.golpe)}<small>Ataque normal</small></button>
+      ${c.habilidades.map(h => { const bloq = h.nivel > yo.nivel, falta = cb.energia < h.energia; return `<button class="btn ${h.tipo === 'cura' ? 'verde' : 'azul'} accion" data-hab="${h.id}" ${bloq || falta ? 'disabled' : ''}>${mini(bloq ? 'padlock' : h.icono)} ${esc(h.nombre)}<small>${bloq ? `Nivel ${h.nivel}` : `${h.energia} de energía`}</small></button>`; }).join('')}
+      <button class="btn verde accion" id="btnObjetos" ${consumibles.length ? '' : 'disabled'}>${mini('backpack')} Objetos<small>${consumibles.length ? consumibles.reduce((a, [, n]) => a + n, 0) + ' en la mochila' : 'No tienes'}</small></button>
+      ${m.jefe ? '' : `<button class="btn accion" data-accion="huir">${mini('run')} Huir<small>Puede fallar</small></button>`}
+    </div>`;
+  }
+  $('combateDentro').innerHTML = `
+    <div class="enemigo" id="enemigo">${insignia(m.icono, m.color, 128, combateFinal?.resultado === 'gana' ? 'gris' : '')}<h2>${esc(m.nombre)}</h2>
+      <div class="nv">${m.jefe ? '👑 JEFE · ' : ''}Nivel ${m.nivel}</div>
+      <div class="barra vida"><i id="vidaEnemigo" style="width:${m.vida / m.vidaMax * 100}%"></i><span><b id="vidaEnemigoNum">${m.vida}</b>/${m.vidaMax}</span></div></div>
+    <div class="yoBatalla" id="yoBatalla"><div class="fila">${insignia(c.icono, c.color, 44)}<div class="barras" style="grid-template-columns:1fr">
+      <div class="barra vida"><i id="vidaYo" style="width:${vida / yo.vidaMax * 100}%"></i><span>${mini('hearts')} <b id="vidaYoNum">${vida}</b>/${yo.vidaMax}</span></div>
+      <div class="barra en"><i style="width:${cb.energia / cb.energiaMax * 100}%"></i><span>${mini('magic-swirl')} ${cb.energia}/${cb.energiaMax} energía</span></div></div></div></div>
+    ${abajo}
+    <ul class="registro" id="registroCombate">${(u?.log || []).slice().reverse().map(l => `<li class="${l.q}">${esc(l.t)}</li>`).join('')}</ul>`;
+  $('combateDentro').querySelectorAll('[data-accion]').forEach(b => b.onclick = () => turno(b.dataset.accion));
+  $('combateDentro').querySelectorAll('[data-hab]').forEach(b => b.onclick = () => turno('habilidad', { id: b.dataset.hab }));
+  if ($('btnObjetos')) $('btnObjetos').onclick = () => {
+    const h = hoja(`<h3>Usar objeto</h3>${consumibles.map(([id, n]) => { const o = C.OBJETOS[id]; return `<div class="objeto">${insignia(o.icono, '#3c7a46', 44)}<div class="info"><b>${esc(o.nombre)} ×${n}</b><small>${esc(o.texto)}</small></div><button class="btn verde" data-usar="${id}">Usar</button></div>`; }).join('')}`);
+    h.querySelectorAll('[data-usar]').forEach(b => b.onclick = () => { cerrarHoja(); turno('usar', { objeto: b.dataset.usar }); });
+  };
+  if ($('btnSeguir')) $('btnSeguir').onclick = () => { if (animando) return; combateFinal = null; pintar(); };
+}
+function flotar(dentroDe, texto, clase) {
+  const d = document.createElement('div'); d.className = 'numero ' + clase; d.textContent = texto;
+  d.style.marginLeft = (Math.random() * 60 - 30) + 'px';
+  $(dentroDe)?.append(d); setTimeout(() => d.remove(), 1000);
+}
+// Hace la jugada y anima lo que pasó, golpe por golpe
+let animando = false;
+async function turno(tipo, datos = {}) {
+  if (animando || esperando) return;
+  animando = true; document.body.classList.add('ocupado');
+  try { await turnoAnimado(tipo, datos); } finally { animando = false; document.body.classList.remove('ocupado'); }
+}
+async function turnoAnimado(tipo, datos) {
+  const antes = yo.combate ? JSON.parse(JSON.stringify(yo.combate)) : null, vidaAntes = yo.vida;
+  const r = await enviar(tipo, datos);
+  if (!r) return;
+  ultimoVisto = r.n;
+  if (r.error) return pintar();
+  if (!antes && !yo.combate) return pintar();
+  // muestra la pelea con los números de antes y los va cambiando
+  const cb = antes || yo.combate;
+  const final = !yo.combate ? r.log.find(l => l.q === 'gana' || l.q === 'pierde')?.q : null;
+  const cf = combateFinal = { cb: JSON.parse(JSON.stringify(cb)), u: { log: [] }, vida: vidaAntes, resultado: null };
+  if (yo.combate) cf.cb.energia = yo.combate.energia;
+  pintarCombate();
+  let vm = cb.m.vida, vy = vidaAntes;
+  for (const l of r.log) {
+    if (l.q === 'aparece') continue;
+    cf.u.log.push(l);
+    const reg = $('registroCombate'); if (reg) { const li = document.createElement('li'); li.className = l.q; li.textContent = l.t; reg.prepend(li); }
+    if (l.q === 'yo' && (l.d || l.e)) {
+      if (l.e) flotar('enemigo', '¡Esquivó!', 'esquiva');
+      else { vm = Math.max(0, vm - l.d); flotar('enemigo', '-' + l.d, l.c ? 'critico' : ''); const e = document.querySelector('#enemigo .insignia'); e?.classList.remove('golpeado'); void e?.offsetWidth; e?.classList.add('golpeado'); }
+      $('vidaEnemigo').style.width = vm / cb.m.vidaMax * 100 + '%'; $('vidaEnemigoNum').textContent = vm;
+    }
+    if (l.q === 'el' && (l.d || l.e)) {
+      if (l.e) flotar('yoBatalla', '¡Esquivaste!', 'esquiva');
+      else { vy = Math.max(0, vy - l.d); flotar('yoBatalla', '-' + l.d, l.c ? 'critico' : ''); const y = $('yoBatalla'); y.classList.remove('golpeado'); void y.offsetWidth; y.classList.add('golpeado'); }
+      $('vidaYo').style.width = vy / yo.vidaMax * 100 + '%'; $('vidaYoNum').textContent = vy;
+    }
+    if (l.q === 'cura') flotar('yoBatalla', '+', 'cura');
+    await dormir(l.q === 'yo' || l.q === 'el' ? 650 : 400);
+  }
+  if (final) { cf.resultado = final; cf.vida = final === 'gana' ? yo.vida : 0; cf.cb.m.vida = final === 'gana' ? 0 : vm; }
+  else if (combateFinal === cf) combateFinal = null;
+  if (combateFinal !== cf && final) console.warn('combateFinal cambió durante la animación');
+  pintar();
+}
+
+// ----- jefe del día -----
+function vistaJefe() {
+  const b = grupo?.jefe;
+  if (!b) {
+    const col = new Date(ahora() - 5 * 3600e3), manana = col.getUTCHours() >= 12;
+    const sale = Date.UTC(col.getUTCFullYear(), col.getUTCMonth(), col.getUTCDate() + (manana ? 1 : 0), 12) + 5 * 3600e3;
+    return `<div class="tarjeta jefe">${insignia('dragon-head', '#444', 120, 'gris')}<h2>No hay jefe ahora</h2>
+      <p class="frase">Cada día a las 12 del día sale una leyenda colombiana y todo el grupo le pega junto.</p>
+      <div class="reloj" id="relojJefe" data-sale="${sale}">${hhmm(sale - ahora())}</div><p class="nota">para el próximo jefe</p></div>`;
+  }
+  const top = Object.entries(b.dano).sort((x, y) => y[1] - x[1]);
+  const nombre = k => grupo.jugadores.find(j => j.k === k)?.nombre || '?';
+  const listo = yo.jefeListo || 0, p = proyectar();
+  return `<div class="tarjeta jefe">${insignia(b.icono, b.color, 140)}<h2>${esc(b.nombre)}</h2><p class="frase">“${esc(b.frase)}”</p>
+    <div class="barra vida"><i style="width:${b.vida / b.vidaMax * 100}%"></i><span>${b.vida} / ${b.vidaMax}</span></div>
+    <div style="height:12px"></div>
+    <button class="btn rojo accion" data-accion="jefe" id="btnJefe" data-listo="${listo}" ${ahora() < listo || p.vida < yo.vidaMax * 0.25 ? 'disabled' : ''}>${mini('crossed-swords')} <span id="txtJefe">${ahora() < listo ? 'Recuperándote… ' + mmss(listo - ahora()) : '¡Atacar! (3 rondas)'}</span></button>
+    ${p.vida < yo.vidaMax * 0.25 ? '<p class="nota">Estás muy herido. Cúrate primero.</p>' : '<p class="nota">Puedes atacar cada 15 minutos. Se escapa a medianoche.</p>'}
+    ${yo.ultimo?.tipo === 'jefe' && yo.ultimo.n === ultimoVisto ? `<ul class="registro">${yo.ultimo.log.map(l => `<li class="${l.q}">${esc(l.t)}</li>`).join('')}</ul>` : ''}
+    <div class="seccion">${mini('trophy')} Los que más le han pegado</div>
+    <ul class="top">${top.length ? top.slice(0, 10).map(([k, d], i) => `<li><span>${['🥇', '🥈', '🥉'][i] || i + 1 + '.'} ${esc(nombre(k))}</span><span>${d}</span></li>`).join('') : '<li><span>Nadie todavía. ¡Sé el primero!</span><span></span></li>'}</ul></div>`;
+}
+
+// ----- tienda -----
+const textoBono = o => [o.bono?.ataque && `⚔️+${o.bono.ataque}`, o.bono?.magia && `✨+${o.bono.magia}`, o.bono?.defensa && `🛡️+${o.bono.defensa}`, o.bono?.vida && `❤️+${o.bono.vida}`, o.bono?.agilidad && `💨+${o.bono.agilidad}`, o.oro && `🪙+${o.oro * 100}% oro`, o.texto].filter(Boolean).join('  ');
+const colorTipo = { arma: '#9b3b32', armadura: '#3d5f8f', accesorio: '#7a4fb3', consumible: '#3c7a46', trofeo: '#b8862f' };
+function vistaTienda() {
+  const tipos = [['todo', 'Todo'], ['consumible', 'Comida'], ['arma', 'Armas'], ['armadura', 'Armaduras'], ['accesorio', 'Accesorios']];
+  const lista = Object.entries(C.OBJETOS).filter(([, o]) => o.precio && (filtroTienda === 'todo' || o.tipo === filtroTienda)).sort((a, b) => a[1].nivel - b[1].nivel || a[1].precio - b[1].precio);
+  return `<div class="filtros">${tipos.map(([id, t]) => `<button data-filtro="${id}" class="${id === filtroTienda ? 'sel' : ''}">${t}</button>`).join('')}</div>
+    ${lista.map(([id, o]) => { const bloq = yo.nivel < o.nivel, tiene = yo.inventario?.[id] || 0; return `<div class="objeto ${bloq ? 'bloq' : ''}">
+      <div style="position:relative">${insignia(bloq ? 'padlock' : o.icono, bloq ? '#555' : colorTipo[o.tipo], 46)}${tiene ? `<span class="cantidad">${tiene}</span>` : ''}</div>
+      <div class="info"><b>${esc(o.nombre)}</b><small>${esc(textoBono(o))}</small>${bloq ? `<small>Desde nivel ${o.nivel}</small>` : ''}</div>
+      <div class="lado"><span class="precio">${o.precio} ${mini('two-coins')}</span><button class="btn oro accion" data-comprar="${id}" ${bloq || yo.oro < o.precio ? 'disabled' : ''}>Comprar</button></div></div>`; }).join('')}`;
+}
+
+// ----- mochila -----
+function vistaMochila() {
+  const s = yo.stats, ranuras = [['arma', 'Arma'], ['armadura', 'Armadura'], ['accesorio', 'Accesorio']];
+  const cosas = Object.entries(yo.inventario || {}).filter(([id]) => C.OBJETOS[id]);
+  const c = C.CLASES[yo.clase];
+  return `<div class="tarjeta"><div class="equipo">${ranuras.map(([r, t]) => { const o = C.OBJETOS[yo.equipo?.[r]]; return `<div class="ranura">${o ? insignia(o.icono, colorTipo[r], 46) + esc(o.nombre) : insignia('padlock', '#333', 46, 'gris') + t + '<br>vacío'}</div>`; }).join('')}</div>
+    <div class="stats"><div><b>${s.vida}</b>Vida</div><div><b>${s.ataque}</b>Ataque</div><div><b>${s.defensa}</b>Defensa</div><div><b>${s.magia}</b>Magia</div><div><b>${s.agilidad}</b>Agilidad</div></div>
+    <p class="nota">XP: ${yo.xp}/${yo.xpSig} · 🏆 ${yo.cuenta.victorias} victorias · 💀 ${yo.cuenta.muertes} · ⚔️ duelos ${yo.cuenta.duelosG}G/${yo.cuenta.duelosP}P</p></div>
+    <div class="seccion">${mini('magic-swirl')} Habilidades</div>
+    ${c.habilidades.map(h => `<div class="objeto ${h.nivel > yo.nivel ? 'bloq' : ''}">${insignia(h.nivel > yo.nivel ? 'padlock' : h.icono, h.nivel > yo.nivel ? '#555' : c.color, 42)}<div class="info"><b>${esc(h.nombre)}</b><small>${esc(h.texto)} · ${h.energia} de energía${h.nivel > yo.nivel ? ` · desde nivel ${h.nivel}` : ''}</small></div></div>`).join('')}
+    <div class="seccion">${mini('backpack')} Mochila</div>
+    ${cosas.length ? cosas.map(([id, n]) => { const o = C.OBJETOS[id], puesto = Object.values(yo.equipo || {}).includes(id); return `<button class="objeto ${o.raro ? 'raro' : ''}" data-cosa="${id}" style="width:100%;text-align:left">
+      <div style="position:relative">${insignia(o.icono, colorTipo[o.tipo], 46)}<span class="cantidad">${n}</span></div>
+      <div class="info"><b>${esc(o.nombre)}${puesto ? ' ✅' : ''}</b><small>${esc(textoBono(o))}</small></div></button>`; }).join('') : '<p class="vacio">La mochila está vacía.</p>'}`;
+}
+function hojaObjeto(id) {
+  const o = C.OBJETOS[id], puesto = Object.values(yo.equipo || {}).includes(id), equipable = ['arma', 'armadura', 'accesorio'].includes(o.tipo);
+  const h = hoja(`<div class="objeto" style="border:0;background:none;padding:0">${insignia(o.icono, colorTipo[o.tipo], 64)}<div class="info"><b style="font-size:17px">${esc(o.nombre)}</b><small>${esc(textoBono(o))}</small>${o.raro ? '<small style="color:#c9a6ff">✨ Objeto raro</small>' : ''}</div></div>
+    <div class="botones">${equipable ? `<button class="btn oro accion" data-h="equipar" ${yo.nivel < o.nivel ? 'disabled' : ''}>${puesto ? 'Quitármelo' : 'Ponérmelo'}</button>` : ''}
+    ${o.tipo === 'consumible' && !o.energia ? `<button class="btn verde accion" data-h="usar">Usar</button>` : ''}
+    <button class="btn accion" data-h="vender">Vender por ${C.ventaDe(o)} ${mini('two-coins')}</button></div>`);
+  h.querySelectorAll('[data-h]').forEach(b => b.onclick = async () => {
+    cerrarHoja();
+    const r = await enviar(b.dataset.h, { objeto: id });
+    if (r && !r.error) aviso(r.log.map(l => l.t).join(' · '));
+    pintar();
+  });
+}
+
+// ----- grupo -----
+function vistaGrupo() {
+  const lista = [...(grupo?.jugadores || [])].sort((a, b) => b.nivel - a.nivel || b.xp - a.xp);
+  const mios = (grupo?.duelos || []).filter(d => d.a === miK || d.de === miK);
+  const nombre = k => lista.find(j => j.k === k)?.nombre || '?';
+  const tiempo = t => { const m = Math.round((ahora() - t) / 60000); return m < 1 ? 'ahora' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+  return `${mios.length ? `<div class="seccion">${mini('sword-clash')} Duelos</div>${mios.map(d => d.a === miK
+      ? `<div class="persona" style="border-color:var(--rojo)"><div class="info"><b>⚔️ ${esc(nombre(d.de))} te retó</b><small>${tiempo(d.hora)}</small></div><button class="btn rojo accion" data-aceptar="${d.id}" style="width:auto;padding:9px 12px">Pelear</button><button class="btn accion" data-rechazar="${d.id}" style="width:auto;padding:9px 12px">🐔</button></div>`
+      : `<div class="persona"><div class="info"><b>Retaste a ${esc(nombre(d.a))}</b><small>Esperando que acepte…</small></div><button class="btn accion" data-rechazar="${d.id}" style="width:auto;padding:9px 12px">Cancelar</button></div>`).join('')}` : ''}
+    ${yo.ultimoDuelo && ahora() - yo.ultimoDuelo.hora < 3600e3 ? `<div class="tarjeta"><b>${yo.ultimoDuelo.gano ? '🏆 Le ganaste' : '💀 Perdiste'} contra ${esc(yo.ultimoDuelo.contra)}</b><button class="btn" id="verDuelo" style="margin-top:8px">Ver la pelea</button></div>` : ''}
+    <div class="seccion">${mini('trophy')} Ranking</div>
+    ${lista.map((j, i) => { const c = C.CLASES[j.clase]; return `<button class="persona ${j.k === miK ? 'yo' : ''}" data-persona="${j.k}" style="width:100%;text-align:left"><span class="pos">${['🥇', '🥈', '🥉'][i] || i + 1}</span>${insignia(c.icono, c.color, 40)}
+      <div class="info"><b>${esc(j.nombre)}</b><small>${c.nombre} · Nivel ${j.nivel} · ⚔️ ${j.cuenta.duelosG}G/${j.cuenta.duelosP}P</small></div></button>`; }).join('')}
+    <div class="seccion">${mini('scroll-unfurled')} Lo último en el grupo</div>
+    <div class="tarjeta" style="padding:4px 4px"><ul class="muro">${(grupo?.feed || []).map(f => `<li>${esc(f.t)}<small>${tiempo(f.hora)}</small></li>`).join('') || '<li>Todavía no ha pasado nada.</li>'}</ul></div>`;
+}
+function hojaPersona(k) {
+  const j = grupo.jugadores.find(x => x.k === k), c = C.CLASES[j.clase];
+  const equipo = Object.values(j.equipo || {}).map(id => C.OBJETOS[id]).filter(Boolean);
+  const h = hoja(`<div class="objeto" style="border:0;background:none;padding:0">${insignia(c.icono, c.color, 64)}<div class="info"><b style="font-size:18px">${esc(j.nombre)}</b><small>${c.nombre} · Nivel ${j.nivel}</small><small>🏆 ${j.cuenta.victorias} victorias · ⚔️ ${j.cuenta.duelosG}G/${j.cuenta.duelosP}P · 🐉 ${j.cuenta.danoJefe} al jefe</small></div></div>
+    <div class="chips" style="margin:10px 0">${equipo.map(o => `<span class="chip">${esc(o.nombre)}</span>`).join('') || '<span class="chip">Sin equipo</span>'}</div>
+    ${k !== miK ? `<button class="btn rojo accion" id="btnRetar">${mini('crossed-swords')} Retar a duelo</button><p class="nota">Peleas automáticas con la vida llena. Nadie pierde nada, solo el orgullo.</p>` : ''}`);
+  if (h.querySelector('#btnRetar')) h.querySelector('#btnRetar').onclick = async () => { cerrarHoja(); const r = await enviar('retar', { a: k }); if (r && !r.error) aviso('¡Reto enviado! Le avisé en el grupo.'); pintar(); };
+}
+async function verDuelo(log) {
+  const h = hoja(`<h3>Duelo</h3><ul class="registro" id="logDuelo"></ul>`);
+  for (const l of log) { const li = document.createElement('li'); li.className = l.q; li.textContent = l.t; h.querySelector('#logDuelo')?.append(li); await dormir(260); }
+}
+
+function conectarBotones() {
+  const app = $('app');
+  app.querySelectorAll('[data-zona]').forEach(b => b.onclick = () => { const z = C.ZONAS.find(x => x.id === b.dataset.zona); if (yo.nivel < z.nivel) return aviso(`Necesitas nivel ${z.nivel}`, true); zonaSel = z.id; guardado('rol_zona', zonaSel); pintar(); });
+  app.querySelectorAll('[data-accion]').forEach(b => b.onclick = async () => {
+    const tipo = b.dataset.accion;
+    if (tipo === 'explorar' || tipo === 'jefezona') return turno(tipo, { zona: zonaSel });
+    const r = await enviar(tipo);
+    if (r) ultimoVisto = r.n;
+    if (r && !r.error && tipo === 'posada') aviso('🛏️ ¡Vida llena!');
+    pintar();
+  });
+  app.querySelectorAll('[data-filtro]').forEach(b => b.onclick = () => { filtroTienda = b.dataset.filtro; pintar(); });
+  app.querySelectorAll('[data-comprar]').forEach(b => b.onclick = async () => { const r = await enviar('comprar', { objeto: b.dataset.comprar }); if (r && !r.error) aviso(r.log.map(l => l.t).join(' · ')); pintar(); });
+  app.querySelectorAll('[data-cosa]').forEach(b => b.onclick = () => hojaObjeto(b.dataset.cosa));
+  app.querySelectorAll('[data-persona]').forEach(b => b.onclick = () => hojaPersona(b.dataset.persona));
+  app.querySelectorAll('[data-aceptar]').forEach(b => b.onclick = async () => { const r = await enviar('aceptar_duelo', { id: b.dataset.aceptar }); pintar(); if (r && !r.error) verDuelo(r.log); });
+  app.querySelectorAll('[data-rechazar]').forEach(b => b.onclick = async () => { await enviar('rechazar_duelo', { id: b.dataset.rechazar }); pintar(); });
+  if ($('verDuelo')) $('verDuelo').onclick = () => verDuelo(yo.ultimoDuelo.log);
+}
+
+// relojes que corren solos (aguante, vida, jefe)
+setInterval(() => {
+  if (!yo?.clase || esperando || animando) return;
+  const p = proyectar();
+  if ($('agNum') && $('agNum').textContent != p.ag) return pintar();
+  if ($('vidaNum') && $('vidaNum').textContent != p.vida && !yo.combate) return pintar();
+  if ($('agReloj')) $('agReloj').textContent = p.falta ? '+1 en ' + mmss(p.falta) : '';
+  const bj = $('btnJefe');
+  if (bj) { const l = +bj.dataset.listo; if (ahora() < l) $('txtJefe').textContent = 'Recuperándote… ' + mmss(l - ahora()); else if (bj.disabled && p.vida >= yo.vidaMax * 0.25) pintar(); }
+  const rj = $('relojJefe'); if (rj) rj.textContent = hhmm(+rj.dataset.sale - ahora());
+}, 1000);
+
+inicio();
+</script>
+</body>
+</html>
